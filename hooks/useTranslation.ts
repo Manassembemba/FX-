@@ -1,4 +1,4 @@
-
+import { useCallback } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { en } from '../i18n/en';
 import { fr } from '../i18n/fr';
@@ -12,10 +12,10 @@ const getNestedValue = (obj: any, path: string): string | undefined => {
 export const useTranslation = () => {
   const { language } = useLanguage();
 
-  const t = (key: string): string => {
+  const t = useCallback((key: string): string => {
     const value = getNestedValue(translations[language], key);
     return value || key;
-  };
+  }, [language]);
 
   return { t, lang: language };
 };

@@ -1,9 +1,10 @@
-
 import { Level } from './types';
 import DroughtIcon from './components/icons/DroughtIcon';
 import FloodIcon from './components/icons/FloodIcon';
 import HeatwaveIcon from './components/icons/HeatwaveIcon';
 import BadgeIcon from './components/icons/BadgeIcon';
+import SustainabilityIcon from './components/icons/SustainabilityIcon';
+import FoodSecurityIcon from './components/icons/FoodSecurityIcon';
 
 export const LEVELS: Level[] = [
   {
@@ -15,7 +16,7 @@ export const LEVELS: Level[] = [
     bgColor: 'bg-amber-500/10',
     context: 'levels.drought.context',
     data: [
-      { label: 'dataLabels.soilMoisture', value: 15, unit: '%', color: 'bg-amber-500' },
+      { label: 'dataLabels.avgSoilMoisture', value: 0, unit: 'm³/m³', color: 'bg-slate-500' },
       { label: 'dataLabels.rainfallForecast', value: 5, unit: '%', color: 'bg-red-500' },
       { label: 'dataLabels.reservoirLevel', value: 30, unit: '%', color: 'bg-yellow-500' },
     ],
@@ -75,6 +76,54 @@ export const LEVELS: Level[] = [
     quizTopic: 'levels.heatwave.quizTopic',
     reward: {
         badgeName: 'levels.heatwave.reward.badgeName',
+        icon: BadgeIcon,
+    }
+  },
+  {
+    id: 'sustainability',
+    title: 'levels.sustainability.title',
+    description: 'levels.sustainability.description',
+    icon: SustainabilityIcon,
+    color: 'text-emerald-400',
+    bgColor: 'bg-emerald-500/10',
+    context: 'levels.sustainability.context',
+    data: [
+      { label: 'dataLabels.soilOrganicMatter', value: 25, unit: '%', color: 'bg-yellow-600' },
+      { label: 'dataLabels.cropDiversityIndex', value: 20, unit: '/100', color: 'bg-orange-500' },
+      { label: 'dataLabels.waterRetention', value: 40, unit: '%', color: 'bg-sky-600' },
+    ],
+    subMissions: [
+      { title: 'levels.sustainability.subMissions.0.title', objective: 'levels.sustainability.subMissions.0.objective' },
+      { title: 'levels.sustainability.subMissions.1.title', objective: 'levels.sustainability.subMissions.1.objective' },
+      { title: 'levels.sustainability.subMissions.2.title', objective: 'levels.sustainability.subMissions.2.objective' },
+    ],
+    quizTopic: 'levels.sustainability.quizTopic',
+    reward: {
+        badgeName: 'levels.sustainability.reward.badgeName',
+        icon: BadgeIcon,
+    }
+  },
+  {
+    id: 'food-security',
+    title: 'levels.food-security.title',
+    description: 'levels.food-security.description',
+    icon: FoodSecurityIcon,
+    color: 'text-cyan-400',
+    bgColor: 'bg-cyan-500/10',
+    context: 'levels.food-security.context',
+    data: [
+      { label: 'dataLabels.urgencyLevel', value: 85, unit: '%', color: 'bg-red-500' },
+      { label: 'dataLabels.storageSurplus', value: 70, unit: '%', color: 'bg-yellow-500' },
+      { label: 'dataLabels.logisticsReadiness', value: 60, unit: '%', color: 'bg-blue-500' },
+    ],
+    subMissions: [
+        { title: 'levels.food-security.subMissions.0.title', objective: 'levels.food-security.subMissions.0.objective' },
+        { title: 'levels.food-security.subMissions.1.title', objective: 'levels.food-security.subMissions.1.objective' },
+        { title: 'levels.food-security.subMissions.2.title', objective: 'levels.food-security.subMissions.2.objective' },
+    ],
+    quizTopic: 'levels.food-security.quizTopic',
+    reward: {
+        badgeName: 'levels.food-security.reward.badgeName',
         icon: BadgeIcon,
     }
   },

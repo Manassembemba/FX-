@@ -1,13 +1,15 @@
 
 import React, { useState, useCallback } from 'react';
-import { GameState, Level } from './types';
+import { GameState, Level, DroughtData } from './types';
 import { LEVELS } from './constants';
+import { loadDroughtData } from './services/nasaDataService';
 import LevelSelectionScreen from './components/LevelSelectionScreen';
 import MissionView from './components/MissionView';
 import QuizView from './components/QuizView';
 import ScoreView from './components/ScoreView';
 import LanguageSelector from './components/LanguageSelector';
 import { useTranslation } from './hooks/useTranslation';
+import LearningView from './components/LearningView';
 
 const App: React.FC = () => {
   const [gameState, setGameState] = useState<GameState>(GameState.LEVEL_SELECTION);
@@ -15,6 +17,8 @@ const App: React.FC = () => {
   const [currentMissionIndex, setCurrentMissionIndex] = useState<number>(0);
   const [score, setScore] = useState<number>(0);
   const [totalQuestions, setTotalQuestions] = useState<number>(0);
+  const [droughtData, setDroughtData] = useState<DroughtData | null>(null);
+  const [isLoadingData, setIsLoadingData] = useState(false);
   const { t } = useTranslation();
 
   const selectLevel = useCallback((levelId: string) => {
@@ -22,10 +26,30 @@ const App: React.FC = () => {
     if (level) {
       setCurrentLevel(level);
       setCurrentMissionIndex(0);
-      setGameState(GameState.MISSION_BRIEFING);
       setScore(0);
       setTotalQuestions(0);
+
+      if (levelId === 'drought') {
+        setIsLoadingData(true);
+        setDroughtData(null);
+        loadDroughtData().then(data => {
+          setDroughtData(data);
+          setIsLoadingData(false);
+          setGameState(GameState.MISSION_BRIEFING);
+        }).catch(error => {
+          console.error("Failed to load drought data:", error);
+          setIsLoadingData(false);
+          // Optionally, show an error state to the user
+        });
+      } else {
+        setDroughtData(null);
+        setGameState(GameState.MISSION_BRIEFING);
+      }
     }
+  }, []);
+
+  const startLearning = useCallback(() => {
+    setGameState(GameState.LEARNING);
   }, []);
 
   const startQuiz = useCallback(() => {
@@ -36,9 +60,9 @@ const App: React.FC = () => {
     if (currentLevel && currentMissionIndex < currentLevel.subMissions.length - 1) {
       setCurrentMissionIndex(prev => prev + 1);
     } else {
-      startQuiz();
+      startLearning();
     }
-  }, [currentLevel, currentMissionIndex, startQuiz]);
+  }, [currentLevel, currentMissionIndex, startLearning]);
 
   const finishQuiz = useCallback((finalScore: number, questionsCount: number) => {
     setScore(finalScore);
@@ -52,16 +76,28 @@ const App: React.FC = () => {
     setCurrentMissionIndex(0);
     setScore(0);
     setTotalQuestions(0);
+    setDroughtData(null);
   }, []);
 
   const renderContent = () => {
+    if (isLoadingData) {
+       return (
+         <div className="flex flex-col items-center justify-center h-64">
+           <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-amber-400"></div>
+           <p className="mt-4 text-slate-300 font-semibold text-lg">Loading NASA Mission Data...</p>
+         </div>
+       );
+    }
+
     switch (gameState) {
       case GameState.LEVEL_SELECTION:
         return <LevelSelectionScreen onSelectLevel={selectLevel} />;
       case GameState.MISSION_BRIEFING:
-        return currentLevel && <MissionView level={currentLevel} currentMissionIndex={currentMissionIndex} onAdvance={advanceMission} />;
+        return currentLevel && <MissionView level={currentLevel} currentMissionIndex={currentMissionIndex} onAdvance={advanceMission} droughtData={droughtData} />;
+      case GameState.LEARNING:
+        return currentLevel && <LearningView level={currentLevel} onStartQuiz={startQuiz} />;
       case GameState.QUIZ:
-        return currentLevel && <QuizView level={currentLevel} onQuizComplete={finishQuiz} />;
+        return currentLevel && <QuizView level={currentLevel} onQuizComplete={finishQuiz} droughtData={droughtData} />;
       case GameState.SCORE_SCREEN:
         return currentLevel && <ScoreView score={score} totalQuestions={totalQuestions} level={currentLevel} onRestart={restartGame} />;
       default:

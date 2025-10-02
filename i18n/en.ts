@@ -1,4 +1,3 @@
-
 export const en = {
   header: {
     title: "FarmXplore 🌱🌍",
@@ -14,16 +13,16 @@ export const en = {
   levels: {
     drought: {
       title: "The Parched Plains",
-      description: "Manage a farm through a severe drought using water conservation techniques.",
+      description: "Manage a farm through a severe drought using real NASA soil moisture data.",
       context: "Satellite data from NASA's Drought Monitor indicates your region is experiencing extreme drought (D3). Soil moisture is at an all-time low.",
       subMissions: [
-        { title: "Mission 1: Assess the Impact", objective: "Identify the most critically affected zones on your farm’s 3D map." },
+        { title: "Mission 1: Analyze the Data", objective: "Identify the agricultural site with the lowest soil moisture on the interactive data map." },
         { title: "Mission 2: Crop Strategy", objective: "Select drought-resistant crops suitable for the current water availability." },
         { title: "Mission 3: Smart Irrigation", objective: "Apply a simulated drip irrigation plan to conserve every drop of water." },
       ],
-      quizTopic: "The signs of agricultural drought and effective water management strategies",
+      quizTopic: "The signs of agricultural drought and effective water management strategies based on real soil moisture data",
       reward: {
-        badgeName: "Water Saver",
+        badgeName: "Data-Driven Farmer",
       },
     },
     flood: {
@@ -54,9 +53,38 @@ export const en = {
         badgeName: "Heat Defender",
       },
     },
+    sustainability: {
+      title: "The Sustainable Steward",
+      description: "Implement sustainable farming practices from NASA Acres to ensure long-term soil health.",
+      context: "NASA Acres research highlights declining soil organic matter. Your farm must adopt sustainable practices like crop rotation and cover cropping to reverse this trend.",
+      subMissions: [
+        { title: "Mission 1: Soil Health Analysis", objective: "Analyze farm data to identify areas with poor soil organic matter." },
+        { title: "Mission 2: Crop Rotation Plan", objective: "Design a multi-year crop rotation plan to naturally replenish soil nutrients." },
+        { title: "Mission 3: Implement Cover Crops", objective: "Select and plant cover crops to prevent erosion and build healthier soil." },
+      ],
+      quizTopic: "Principles of sustainable agriculture, including crop rotation, cover crops, and soil health",
+      reward: {
+        badgeName: "Soil Guardian",
+      },
+    },
+    'food-security': {
+      title: "The Global Guardian",
+      description: "Use NASA Harvest data to address a regional food shortage by forecasting yields.",
+      context: "Data from NASA Harvest indicates an impending food shortage in a neighboring region. Your farm's production is critical to the regional food supply.",
+      subMissions: [
+        { title: "Mission 1: Yield Forecast Analysis", objective: "Interpret satellite yield maps to predict regional production shortfalls." },
+        { title: "Mission 2: Optimize Harvest", objective: "Adjust your harvest schedule to maximize output and prepare for distribution." },
+        { title: "Mission 3: Plan Distribution", objective: "Use logistics data to plan the most efficient delivery routes to aid the affected region." },
+      ],
+      quizTopic: "The role of satellite data in global food security, yield forecasting, and humanitarian response",
+      reward: {
+        badgeName: "Harvest Hero",
+      },
+    },
   },
   dataLabels: {
     soilMoisture: "Soil Moisture",
+    avgSoilMoisture: "Average Soil Moisture",
     rainfallForecast: "Rainfall Forecast",
     reservoirLevel: "Reservoir Level",
     floodRisk: "Flood Risk",
@@ -65,14 +93,21 @@ export const en = {
     temperatureAnomaly: "Temperature Anomaly",
     evaporationRate: "Evaporation Rate",
     cropStressIndex: "Crop Stress Index",
+    soilOrganicMatter: "Soil Organic Matter",
+    cropDiversityIndex: "Crop Diversity Index",
+    waterRetention: "Water Retention",
+    urgencyLevel: "Urgency Level",
+    storageSurplus: "Storage Surplus",
+    logisticsReadiness: "Logistics Readiness",
   },
   missionView: {
     objectiveLabel: "Your Objective",
-    startQuiz: "Start Quiz",
+    startLearning: "Proceed to Briefing",
     nextMission: "Next Mission",
     readAloudAria: "Read mission briefing aloud",
     dataFeed: "Simulated NASA Data Feed:",
     yourObjective: "Your Objective",
+    validateSelection: "Validate Selection",
   },
   quiz: {
     unknownError: "An unknown error occurred.",
@@ -97,5 +132,15 @@ export const en = {
     messageGood: "Good job! You have a solid understanding of the challenges.",
     messageImprovement: "There's room for improvement. Keep learning to master these challenges!",
     returnButton: "Return to Challenges",
+  },
+  learning: {
+    title: "Knowledge Briefing",
+    subtitle: "Read this briefing to prepare for the upcoming quiz. This information is crucial for your mission.",
+    loadingTitle: "Generating Learning Material...",
+    loadingSubtitle: "Please wait, our experts are preparing your briefing.",
+    errorTitle: "Error Generating Briefing",
+    unknownError: "An unknown error occurred while generating the learning content.",
+    readAloudAria: "Read briefing aloud",
+    startQuizButton: "I'm Ready! Start Quiz",
   },
 };

@@ -1,7 +1,6 @@
 import React, { useRef, useState, useMemo, useEffect } from 'react';
 import type { Group, Mesh } from 'three';
 import { useFrame } from '@react-three/fiber';
-// FIX: Imported Sky component from drei.
 import { Plane, TransformControls, Html, Sky } from '@react-three/drei';
 import { EffectComposer, Bloom, Noise } from 'react-postprocessing';
 
@@ -28,8 +27,6 @@ const WiltingCrop: React.FC<{ position: [number, number, number], onClick: () =>
 };
 
 const ShadeCloth = ({ targetCrop, onControlsChange }: { targetCrop: any, onControlsChange: (opacity: number) => void }) => {
-    const controlRef = useRef<any>(null!);
-    const meshRef = useRef<Mesh>(null!);
     const [opacity, setOpacity] = useState(0.5);
 
     useEffect(() => {
@@ -40,11 +37,10 @@ const ShadeCloth = ({ targetCrop, onControlsChange }: { targetCrop: any, onContr
 
     return (
         <>
-            <TransformControls ref={controlRef} object={meshRef} mode="rotate" showY={false} size={0.75}>
-            </TransformControls>
-            <mesh ref={meshRef} position={[targetCrop.position[0], 2, targetCrop.position[2]]}>
+            <mesh position={[targetCrop.position[0], 2, targetCrop.position[2]]}>
                 <planeGeometry args={[1.5, 1.5]} />
                 <meshStandardMaterial color="black" transparent opacity={opacity} />
+                <TransformControls mode="rotate" showY={false} size={0.75} />
             </mesh>
             <Html position={[targetCrop.position[0], 3, targetCrop.position[2]]} center>
                 <div className="bg-slate-800/80 text-white rounded-lg p-2 flex items-center gap-2">
@@ -93,7 +89,6 @@ const HeatwaveScene: React.FC = () => {
         <>
             <ambientLight intensity={0.8} />
             <directionalLight position={[0, 20, 10]} intensity={2.5} castShadow color="#ffddaa" />
-            {/* FIX: Replaced intrinsic <sky> with imported <Sky> component, which must be capitalized. */}
             <Sky sunPosition={[0, 20, 10]} />
 
             {crops.map(crop => (

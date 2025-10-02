@@ -1,7 +1,5 @@
 import React, { useRef, useState, useMemo } from 'react';
-// FIX: Cleaned up unused type imports.
-import type { Group, Mesh, Vector3 } from 'three';
-// FIX: Added CatmullRomCurve3 import to avoid using require('three')
+import type { Group, Mesh, Vector3, Texture } from 'three';
 import { CatmullRomCurve3 } from 'three';
 import { useFrame, extend } from '@react-three/fiber';
 import { Tube, Decal, useTexture } from '@react-three/drei';
@@ -37,10 +35,9 @@ const WitheredCrop: React.FC<{ position: [number, number, number] }> = ({ positi
 };
 
 // Ground Cracks Component
-const GroundCracks: React.FC = () => {
+const GroundCracks: React.FC<{ parentMeshRef: React.RefObject<Mesh> }> = ({ parentMeshRef }) => {
   const crackTexture = useTexture('https://raw.githubusercontent.com/pmndrs/drei-assets/main/textures/decal-splatter.png');
   const [cracks, setCracks] = useState<any[]>([]);
-  const meshRef = useRef<Mesh>(null!);
 
   useFrame((state) => {
     if (Math.random() > 0.99 && cracks.length < 50) {
@@ -52,15 +49,15 @@ const GroundCracks: React.FC = () => {
   });
 
   return (
-    <mesh ref={meshRef}>
+    <>
       {cracks.map((crack, i) => (
-        <AnimatedDecal key={i} crack={crack} mesh={meshRef} texture={crackTexture} />
+        <AnimatedDecal key={i} crack={crack} mesh={parentMeshRef} texture={crackTexture} />
       ))}
-    </mesh>
+    </>
   );
 };
 
-const AnimatedDecal: React.FC<{crack: any, mesh: React.RefObject<Mesh>, texture: any}> = ({ crack, mesh, texture }) => {
+const AnimatedDecal: React.FC<{crack: any, mesh: React.RefObject<Mesh>, texture: Texture}> = ({ crack, mesh, texture }) => {
   const ref = useRef<any>();
   useFrame((state) => {
     const elapsedTime = state.clock.elapsedTime - crack.initialTime;
@@ -70,11 +67,11 @@ const AnimatedDecal: React.FC<{crack: any, mesh: React.RefObject<Mesh>, texture:
     }
   });
 
-  // FIX: The Decal component requires a mesh to project onto. Since AnimatedDecal is a wrapper, the mesh ref must be passed explicitly. This resolves the error on this line.
-  return <Decal mesh={mesh} ref={ref} position={crack.position as Vector3} rotation={crack.rotation} scale={[0,0,0]} map={texture} />;
+  return <Decal mesh={mesh} ref={ref} position={crack.position as Vector3} rotation={crack.rotation as [number, number, number]} scale={[0,0,0]} map={texture} />;
 }
 
 const DroughtScene: React.FC = () => {
+  const groundRef = useRef<Mesh>(null!);
   const [lines, setLines] = useState<Vector3[][]>([]);
   const currentLine = useRef<Vector3[]>([]);
   const isDrawing = useRef(false);
@@ -115,6 +112,7 @@ const DroughtScene: React.FC = () => {
       {crops.map(crop => <WitheredCrop key={crop.id} position={crop.position} />)}
 
       <mesh
+        ref={groundRef}
         name="ground"
         rotation={[-Math.PI / 2, 0, 0]}
         receiveShadow
@@ -125,11 +123,10 @@ const DroughtScene: React.FC = () => {
       >
         <planeGeometry args={[20, 20]} />
         <meshStandardMaterial color="#a1887f" />
-        <GroundCracks />
+        <GroundCracks parentMeshRef={groundRef} />
       </mesh>
       
       {lines.map((line, index) => (
-        // FIX: Replaced require('three') with an imported CatmullRomCurve3 to fix potential module resolution issues.
         <Tube key={index} args={[new CatmullRomCurve3(line), 64, 0.1, 8, false]}>
           <meshStandardMaterial color="#4fc3f7" emissive="#4fc3f7" emissiveIntensity={2} />
         </Tube>

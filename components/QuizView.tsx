@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Level, QuizQuestion } from '../types';
+import { Level, QuizQuestion, DroughtData } from '../types';
 import { generateQuiz } from '../services/geminiService';
 import SpeakerIcon from './icons/SpeakerIcon';
 import { useSpeechSynthesis } from '../hooks/useSpeechSynthesis';
@@ -9,9 +9,10 @@ import { useTranslation } from '../hooks/useTranslation';
 interface QuizViewProps {
   level: Level;
   onQuizComplete: (score: number, totalQuestions: number) => void;
+  droughtData: DroughtData | null;
 }
 
-const QuizView: React.FC<QuizViewProps> = ({ level, onQuizComplete }) => {
+const QuizView: React.FC<QuizViewProps> = ({ level, onQuizComplete, droughtData }) => {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -28,7 +29,19 @@ const QuizView: React.FC<QuizViewProps> = ({ level, onQuizComplete }) => {
       try {
         setIsLoading(true);
         setError(null);
-        const quizQuestions = await generateQuiz(t(level.quizTopic), lang);
+        
+        let dataContext: string | undefined = undefined;
+        if (level.id === 'drought' && droughtData) {
+          const moistureValues = droughtData.records.map(r => r.moisture);
+          const minMoisture = Math.min(...moistureValues);
+          const maxMoisture = Math.max(...moistureValues);
+          const avgMoisture = moistureValues.reduce((a, b) => a + b, 0) / moistureValues.length;
+          const driestSite = droughtData.records.find(r => r.moisture === minMoisture);
+          
+          dataContext = `The mission used real soil moisture data. The values ranged from ${minMoisture.toFixed(3)} to ${maxMoisture.toFixed(3)} m³/m³. The average was ${avgMoisture.toFixed(3)} m³/m³. The driest site was ${driestSite?.siteId}.`;
+        }
+        
+        const quizQuestions = await generateQuiz(t(level.quizTopic), lang, dataContext);
         setQuestions(quizQuestions);
       } catch (e) {
         if (e instanceof Error) {
@@ -42,7 +55,7 @@ const QuizView: React.FC<QuizViewProps> = ({ level, onQuizComplete }) => {
     };
     fetchQuiz();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [level.quizTopic, lang, t]);
+  }, [level.quizTopic, lang, t, level.id, droughtData]);
   
   useEffect(() => {
     if (questions.length > 0 && !isLoading) {

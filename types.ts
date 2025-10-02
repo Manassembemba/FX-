@@ -5,6 +5,7 @@ import type { FC, SVGProps } from 'react';
 export enum GameState {
   LEVEL_SELECTION,
   MISSION_BRIEFING,
+  LEARNING,
   QUIZ,
   SCORE_SCREEN,
 }
@@ -44,4 +45,24 @@ export interface QuizQuestion {
   question: string;
   options: string[];
   correctAnswer: string;
+}
+
+export interface SoilMoistureRecord {
+  siteId: string;
+  date: string;
+  moisture: number;
+}
+
+export interface NasaMetadata {
+  west: number;
+  east: number;
+  north: number;
+  south: number;
+  startDate: string;
+  endDate: string;
+}
+
+export interface DroughtData {
+  metadata: NasaMetadata;
+  records: SoilMoistureRecord[];
 }

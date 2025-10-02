@@ -1,4 +1,3 @@
-
 export const fr = {
   header: {
     title: "FarmXplore 🌱🌍",
@@ -14,16 +13,16 @@ export const fr = {
   levels: {
     drought: {
       title: "Les Plaines Arides",
-      description: "Gérez une ferme lors d'une grave sécheresse en utilisant des techniques de conservation de l'eau.",
+      description: "Gérez une ferme lors d'une grave sécheresse en utilisant des données réelles d'humidité du sol de la NASA.",
       context: "Les données satellite du Moniteur de Sécheresse de la NASA indiquent que votre région connaît une sécheresse extrême (D3). L'humidité du sol est à un niveau historiquement bas.",
       subMissions: [
-        { title: "Mission 1 : Évaluer l'Impact", objective: "Identifiez les zones les plus critiquement affectées sur la carte 3D de votre ferme." },
+        { title: "Mission 1 : Analyser les Données", objective: "Identifiez le site agricole avec la plus faible humidité du sol sur la carte de données interactive." },
         { title: "Mission 2 : Stratégie de Culture", objective: "Sélectionnez des cultures résistantes à la sécheresse adaptées à la disponibilité actuelle en eau." },
         { title: "Mission 3 : Irrigation Intelligente", objective: "Appliquez un plan d'irrigation goutte-à-goutte simulé pour conserver chaque goutte d'eau." },
       ],
-      quizTopic: "Les signes de la sécheresse agricole et les stratégies efficaces de gestion de l'eau",
+      quizTopic: "Les signes de la sécheresse agricole et les stratégies de gestion de l'eau basées sur des données réelles d'humidité du sol",
       reward: {
-        badgeName: "Économe en Eau",
+        badgeName: "Agriculteur Analytique",
       },
     },
     flood: {
@@ -54,9 +53,38 @@ export const fr = {
         badgeName: "Défenseur de la Chaleur",
       },
     },
+    sustainability: {
+      title: "Le Gérant Durable",
+      description: "Mettez en œuvre des pratiques agricoles durables de NASA Acres pour assurer la santé des sols à long terme.",
+      context: "La recherche de NASA Acres met en évidence la baisse de la matière organique du sol. Votre ferme doit adopter des pratiques durables comme la rotation des cultures et les cultures de couverture pour inverser cette tendance.",
+      subMissions: [
+        { title: "Mission 1 : Analyse de la Santé du Sol", objective: "Analysez les données de la ferme pour identifier les zones à faible matière organique." },
+        { title: "Mission 2 : Plan de Rotation des Cultures", objective: "Concevez un plan de rotation pluriannuel pour reconstituer naturellement les nutriments du sol." },
+        { title: "Mission 3 : Mettre en place des Cultures de Couverture", objective: "Sélectionnez et plantez des cultures de couverture pour prévenir l'érosion et bâtir un sol plus sain." },
+      ],
+      quizTopic: "Principes de l'agriculture durable, incluant la rotation des cultures, les cultures de couverture et la santé des sols",
+      reward: {
+        badgeName: "Gardien du Sol",
+      },
+    },
+    'food-security': {
+      title: "Le Gardien Mondial",
+      description: "Utilisez les données de NASA Harvest pour faire face à une pénurie alimentaire régionale en prévoyant les rendements.",
+      context: "Les données de NASA Harvest indiquent une pénurie alimentaire imminente dans une région voisine. La production de votre ferme est essentielle à l'approvisionnement alimentaire régional.",
+      subMissions: [
+        { title: "Mission 1 : Analyse des Prévisions de Rendement", objective: "Interprétez les cartes de rendement satellite pour prédire les déficits de production régionaux." },
+        { title: "Mission 2 : Optimiser la Récolte", objective: "Ajustez votre calendrier de récolte pour maximiser la production et préparer la distribution." },
+        { title: "Mission 3 : Planifier la Distribution", objective: "Utilisez les données logistiques pour planifier les itinéraires de livraison les plus efficaces pour aider la région affectée." },
+      ],
+      quizTopic: "Le rôle des données satellite dans la sécurité alimentaire mondiale, la prévision des rendements et la réponse humanitaire",
+      reward: {
+        badgeName: "Héros de la Récolte",
+      },
+    },
   },
   dataLabels: {
     soilMoisture: "Humidité du Sol",
+    avgSoilMoisture: "Humidité Moyenne du Sol",
     rainfallForecast: "Prévisions de Pluie",
     reservoirLevel: "Niveau du Réservoir",
     floodRisk: "Risque d'Inondation",
@@ -65,14 +93,21 @@ export const fr = {
     temperatureAnomaly: "Anomalie de Température",
     evaporationRate: "Taux d'Évaporation",
     cropStressIndex: "Indice de Stress des Cultures",
+    soilOrganicMatter: "Matière Organique du Sol",
+    cropDiversityIndex: "Indice de Diversité des Cultures",
+    waterRetention: "Rétention d'Eau",
+    urgencyLevel: "Niveau d'Urgence",
+    storageSurplus: "Excédent de Stockage",
+    logisticsReadiness: "Préparation Logistique",
   },
   missionView: {
     objectiveLabel: "Votre Objectif",
-    startQuiz: "Commencer le Quiz",
+    startLearning: "Accéder au Briefing",
     nextMission: "Mission Suivante",
     readAloudAria: "Lire le briefing de la mission à voix haute",
     dataFeed: "Flux de Données Simulées de la NASA :",
     yourObjective: "Votre Objectif",
+    validateSelection: "Valider la Sélection",
   },
   quiz: {
     unknownError: "Une erreur inconnue est survenue.",
@@ -97,5 +132,15 @@ export const fr = {
     messageGood: "Bon travail ! Vous avez une solide compréhension des défis.",
     messageImprovement: "Il y a une marge d'amélioration. Continuez à apprendre pour maîtriser ces défis !",
     returnButton: "Retour aux Défis",
+  },
+  learning: {
+    title: "Briefing de Connaissances",
+    subtitle: "Lisez ce briefing pour vous préparer au quiz à venir. Ces informations sont cruciales pour votre mission.",
+    loadingTitle: "Génération du matériel d'apprentissage...",
+    loadingSubtitle: "Veuillez patienter, nos experts préparent votre briefing.",
+    errorTitle: "Erreur lors de la génération du briefing",
+    unknownError: "Une erreur inconnue est survenue lors de la génération du contenu d'apprentissage.",
+    readAloudAria: "Lire le briefing à voix haute",
+    startQuizButton: "Je suis prêt ! Commencer le Quiz",
   },
 };
